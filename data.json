@@ -1,0 +1,7 @@
+import json
+# Logic to scrape the site goes here
+movies = [
+    {"title": "Movie Name", "image": "link-to-poster.jpg", "url": "embed-link"},
+]
+with open('data.json', 'w') as f:
+    json.dump(movies, f)
