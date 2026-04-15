@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Ad-Free Library</title>
+    <style>
+        body { background: #121212; color: white; font-family: sans-serif; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; padding: 20px; }
+        .card { border: 1px solid #333; padding: 10px; border-radius: 8px; text-align: center; }
+        img { width: 100%; border-radius: 4px; }
+        a { color: #00ed64; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div id="movie-grid" class="grid"></div>
+
+    <script>
+        // Fetch your extracted data
+        fetch('data.json')
+            .then(res => res.json())
+            .then(data => {
+                const container = document.getElementById('movie-grid');
+                data.forEach(item => {
+                    container.innerHTML += `
+                        <div class="card">
+                            <img src="${item.image}">
+                            <h3>${item.title}</h3>
+                            <a href="${item.url}" target="_blank">Watch Now</a>
+                        </div>`;
+                });
+            });
+    </script>
+</body>
+</html>
